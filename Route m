@@ -1,0 +1,193 @@
+сделай архив с приложением. Чтобы Скачал его по ссылке:<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Маршрут машиниста</title>
+
+<style>
+
+body{
+font-family: Arial;
+background:#eef2f5;
+margin:0;
+padding:20px;
+}
+
+h1{
+text-align:center;
+}
+
+.container{
+max-width:500px;
+margin:auto;
+}
+
+input, textarea{
+width:100%;
+padding:10px;
+margin:6px 0;
+border-radius:6px;
+border:1px solid #ccc;
+}
+
+button{
+width:100%;
+padding:12px;
+background:#1565C0;
+color:white;
+border:none;
+border-radius:6px;
+margin-top:5px;
+}
+
+.card{
+background:white;
+padding:12px;
+margin-top:10px;
+border-radius:10px;
+box-shadow:0 2px 5px rgba(0,0,0,0.1);
+}
+
+.stats{
+background:#fff;
+padding:10px;
+margin-bottom:10px;
+border-radius:10px;
+}
+
+.delete{
+background:#c62828;
+margin-top:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Маршрут машиниста</h1>
+
+<div class="stats" id="stats"></div>
+
+<input id="date" type="date" placeholder="Дата">
+<input id="yavka" placeholder="Явка (время)">
+<input id="loco" placeholder="Локомотив">
+
+<input id="train" placeholder="Номер поезда">
+<input id="weight" placeholder="Вес поезда">
+<input id="axles" placeholder="Оси">
+<input id="length" placeholder="Условная длина">
+
+<input id="from" placeholder="Станция отправления">
+<input id="depTime" placeholder="Время отправления">
+
+<input id="to" placeholder="Станция прибытия">
+<input id="arrTime" placeholder="Время прибытия">
+
+<input id="locoEnd" placeholder="Сдача локомотива">
+<input id="shiftEnd" placeholder="Общая сдача">
+
+<textarea id="notes" placeholder="Заметки"></textarea>
+
+<button onclick="addRoute()">Добавить маршрут</button>
+
+<div id="routes"></div>
+
+</div>
+
+<script>
+
+let routes = JSON.parse(localStorage.getItem("routes")) || []
+
+function addRoute(){
+
+let route = {
+
+date:date.value,
+yavka:yavka.value,
+loco:loco.value,
+
+train:train.value,
+weight:weight.value,
+axles:axles.value,
+length:length.value,
+
+from:from.value,
+depTime:depTime.value,
+
+to:to.value,
+arrTime:arrTime.value,
+
+locoEnd:locoEnd.value,
+shiftEnd:shiftEnd.value,
+
+notes:notes.value
+
+}
+
+routes.push(route)
+
+save()
+
+}
+
+function deleteRoute(index){
+
+routes.splice(index,1)
+
+save()
+
+}
+
+function save(){
+
+localStorage.setItem("routes",JSON.stringify(routes))
+
+render()
+
+}
+
+function render(){
+
+let list=document.getElementById("routes")
+list.innerHTML=""
+
+routes.forEach((r,i)=>{
+
+list.innerHTML+=`
+<div class="card">
+
+<b>Дата:</b> ${r.date}<br>
+<b>Явка:</b> ${r.yavka}<br>
+<b>Локомотив:</b> ${r.loco}<br><br>
+
+<b>Поезд:</b> ${r.train}<br>
+Вес: ${r.weight}<br>
+Оси: ${r.axles}<br>
+Усл. длина: ${r.length}<br><br>
+
+<b>Отправление:</b> ${r.from} (${r.depTime})<br>
+<b>Прибытие:</b> ${r.to} (${r.arrTime})<br><br>
+
+<b>Сдача локомотива:</b> ${r.locoEnd}<br>
+<b>Общая сдача:</b> ${r.shiftEnd}<br><br>
+
+<b>Заметки:</b> ${r.notes}<br>
+
+<button class="delete" onclick="deleteRoute(${i})">Удалить</button>
+
+</div>
+`
+
+})
+
+}
+
+render()
+
+</script>
+
+</body>
+</html>
